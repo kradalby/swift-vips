@@ -306,3 +306,18 @@ gboolean shim_gtype_is_enum(GType gtype) {
 gboolean shim_gtype_is_flags(GType gtype) {
     return G_TYPE_IS_FLAGS(gtype);
 }
+guint shim_G_LOG_LEVEL_ERROR(void) { return (guint) G_LOG_LEVEL_ERROR; }
+
+guint shim_G_LOG_LEVEL_WARNING(void) { return (guint) G_LOG_LEVEL_WARNING; }
+
+guint shim_G_LOG_LEVEL_INFO(void) { return (guint) G_LOG_LEVEL_INFO; }
+
+guint shim_g_log_set_handler_all(const gchar *domain, GLogFunc func, gpointer data) {
+    return g_log_set_handler(domain, G_LOG_LEVEL_MASK, func, data);
+}
+
+GConnectFlags shim_G_CONNECT_DEFAULT(void) { return (GConnectFlags) 0; }
+
+GConnectFlags shim_G_CONNECT_AFTER(void) { return G_CONNECT_AFTER; }
+
+GConnectFlags shim_G_CONNECT_SWAPPED(void) { return G_CONNECT_SWAPPED; }
