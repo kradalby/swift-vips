@@ -62,8 +62,12 @@ extension VIPSTests {
             do {
                 let image = try VIPSImage(fromFilePath: mythicalGiantPath)
                 
+                // libvips 8.19 calls onEval from its own threads, where
+                // Task.isCancelled is always false.
+                nonisolated(unsafe) var cancelled = false
+
                 image.onEval { imageRef, progress in
-                    if Task.isCancelled {
+                    if cancelled {
                         imageRef.kill = true
                     }
                 }
@@ -72,6 +76,7 @@ extension VIPSTests {
 
                 let task = Task {
                     try? await Task.sleep(for: .milliseconds(50))
+                    cancelled = Task.isCancelled
                     return try image.writeToBuffer(suffix: ".jpg")
                 }
                 task.cancel()
